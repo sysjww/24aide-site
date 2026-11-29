@@ -156,16 +156,16 @@ details p{color:var(--ink2);margin:0 4px 16px;max-width:46em}
 .takeaway strong{color:#74e7a7;display:block;margin-bottom:6px}
 .audit-next{margin-top:28px;border-top:1px solid #31513e;padding-top:18px}
 .audit-next h3{margin:0 0 12px;color:#eff7f1;font-size:18px}
-.audit-next ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.audit-next ol{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:audit-next}
 .audit-next li{display:grid;grid-template-columns:32px 1fr;gap:12px;color:#c7d6cc}
-.audit-next li::before{content:"0" counter(audit-next);counter-increment:audit-next;color:#74e7a7}
+.audit-next li{counter-increment:audit-next}.audit-next li::before{content:"0" counter(audit-next);color:#74e7a7}
 .audit-next strong{display:block;color:#eff7f1}
 .audit-form{background:#0b1811;border-top:3px solid #74e7a7;padding:30px}
 .audit-form fieldset{border:0;padding:0;margin:0 0 28px}
 .audit-form legend{color:#74e7a7;font-size:12px;font-weight:700;letter-spacing:.1em;margin-bottom:16px}
 .audit-form .fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .audit-form label{display:block;color:#dce8df;font-size:13.5px}
-.audit-form label.full{grid-column:1/-1}
+.audit-form label.full,.audit-form .full{grid-column:1/-1}.audit-form .grp-label{display:block;color:#dce8df;font-size:13.5px}
 .audit-form input,.audit-form select,.audit-form textarea{width:100%;background:#07100b;color:#eff7f1;border:1px solid #2b4736;border-radius:0;padding:12px 14px;margin-top:7px;font:inherit}
 .audit-form input::placeholder,.audit-form textarea::placeholder{color:#9fb2a6}
 .audit-form input:focus,.audit-form textarea:focus{border-color:#74e7a7;outline:none}
@@ -500,7 +500,7 @@ details p{color:var(--ink2);margin:0 4px 16px;max-width:46em}
 <input type="hidden" name="access_key" value="febdf5ba-57fd-4ef5-a627-53b2eb473f08">
 <input type="checkbox" name="botcheck" class="hidden" style="display:none">
 <fieldset><legend>A / YOUR BUSINESS</legend><div class="fields"><label>Business name <span class="req">*</span><input type="text" name="business_name" required></label><label>Website <input type="text" name="website" placeholder="example.com"></label></div></fieldset>
-<fieldset><legend>B / WHERE INQUIRIES ARRIVE</legend><div class="fields"><label>Business phone <span class="req">*</span><input type="tel" name="business_phone" required></label><label class="full">Channels where prospects reach you<span class="checks"><label><input type="checkbox" name="channels" value="Phone"> Phone</label><label><input type="checkbox" name="channels" value="Website form"> Website form</label><label><input type="checkbox" name="channels" value="Listing portal"> Listing portal</label><label><input type="checkbox" name="channels" value="Google Business Profile"> Google Business Profile</label></span></label></div></fieldset>
+<fieldset><legend>B / WHERE INQUIRIES ARRIVE</legend><div class="fields"><label>Business phone <span class="req">*</span><input type="tel" name="business_phone" required></label><div class="full"><span class="grp-label">Channels where prospects reach you</span><span class="checks"><label><input type="checkbox" name="channels" value="Phone"> Phone</label><label><input type="checkbox" name="channels" value="Website form"> Website form</label><label><input type="checkbox" name="channels" value="Listing portal"> Listing portal</label><label><input type="checkbox" name="channels" value="Google Business Profile"> Google Business Profile</label></span></div></div></fieldset>
 <fieldset><legend>C / WHAT A LEAD IS WORTH</legend><div class="fields"><label>Average value per closed deal <input type="number" name="lead_value" min="0" placeholder="5400"></label><label>Leads per month <input type="number" name="leads_per_month" min="0" placeholder="40"></label></div></fieldset>
 <fieldset><legend>D / WHERE TO SEND THE REPORT</legend><div class="fields"><label>Your name <span class="req">*</span><input type="text" name="name" required></label><label>Email <span class="req">*</span><input type="email" name="email" required></label><label class="full">Anything else we should know? <textarea name="notes" placeholder="Your hours, your service area, the tools you use…"></textarea></label></div></fieldset>
 <label class="consent"><input type="checkbox" name="mysteryShop"><span>I authorize 24aide to make test inquiries (mystery-shop calls, texts, and form submissions) to my published channels as part of the audit.</span></label>
