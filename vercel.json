@@ -1,4 +1,27 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/faq",
+      "destination": "/questions-apply#faq",
+      "permanent": false
+    },
+    {
+      "source": "/contact",
+      "destination": "/questions-apply#application",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/audio/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, must-revalidate"
+        }
+      ]
+    }
+  ]
 }
