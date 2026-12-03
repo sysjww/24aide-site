@@ -30,7 +30,7 @@ html[lang=ko] .one-stop h1{font-size:clamp(30px,3.1vw,41px);max-width:none;line-
 <p class="os-intro" data-en="From your first inquiry to the calls your business receives. See how each step connects." data-ko="사장님이 처음 문의하는 순간부터 업체 고객의 전화를 처리하기까지, 전체 과정을 한눈에 보세요." >From your first inquiry to the calls your business receives. See how each step connects.</p>
 <div class="os-grid"><ol class="os-list" aria-label="One-stop connection steps">
 <li><button type="button" class="os-step" data-os-step="0" aria-pressed="true"><span class="os-n">01</span><span><strong class="" data-en="Discover 24aide" data-ko="홈페이지·광고에서 24aide 확인" >Discover 24aide</strong><span class="os-desc" data-en="Find the service through our website or an ad." data-ko="홈페이지나 광고에서 필요한 서비스를 확인합니다." >Find the service through our website or an ad.</span></span></button></li>
-<li><button type="button" class="os-step" data-os-step="1" aria-pressed="false"><span class="os-n">02</span><span><strong class="" data-en="Call for a consultation · +1 (213) 768-8979" data-ko="상담전화 +1 (213) 768-8979로 전화" >Call for a consultation · +1 (213) 768-8979</strong><span class="os-desc" data-en="Your first call is to 24aide about your business." data-ko="업체 사장님이 24aide에 전화해 상담을 시작합니다." >Your first call is to 24aide about your business.</span></span></button></li>
+<li><button type="button" class="os-step" data-os-step="1" aria-pressed="false"><span class="os-n">02</span><span><strong class="" data-en="Call for a consultation · (213) 768-8979" data-ko="상담전화 (213) 768-8979로 전화" >Call for a consultation · (213) 768-8979</strong><span class="os-desc" data-en="Your first call is to 24aide about your business." data-ko="업체 사장님이 24aide에 전화해 상담을 시작합니다." >Your first call is to 24aide about your business.</span></span></button></li>
 <li><button type="button" class="os-step" data-os-step="2" aria-pressed="false"><span class="os-n">03</span><span><strong class="" data-en="Tell us what you need" data-ko="업체 정보와 원하는 업무 설명" >Tell us what you need</strong><span class="os-desc" data-en="Business name, address, hours and call-handling needs." data-ko="업체명·주소·영업시간과 맡길 전화 업무를 설명합니다." >Business name, address, hours and call-handling needs.</span></span></button></li>
 <li><button type="button" class="os-step" data-os-step="3" aria-pressed="false"><span class="os-n">04</span><span><strong class="" data-en="Confirm the scope and next steps" data-ko="견적·이용 조건과 진행 방식 확인" >Confirm the scope and next steps</strong><span class="os-desc" data-en="Review the plan, proposal, agreement and trial arrangements." data-ko="요금제·견적·계약 내용과 무료 테스트 일정을 확인합니다." >Review the plan, proposal, agreement and trial arrangements.</span></span></button></li>
 <li><button type="button" class="os-step" data-os-step="4" aria-pressed="false"><span class="os-n">05</span><span><strong class="" data-en="Connect your number. Test the setup." data-ko="업체 번호 연결·응대 설정·테스트" >Connect your number. Test the setup.</strong><span class="os-desc" data-en="Forward your number or use a dedicated line; test your call flow." data-ko="기존 번호 착신전환 또는 전용 번호를 연결하고 응대를 시험합니다." >Forward your number or use a dedicated line; test your call flow.</span></span></button></li>
@@ -46,11 +46,11 @@ html[lang=ko] .one-stop h1{font-size:clamp(30px,3.1vw,41px);max-width:none;line-
 <div class="os-mini-cta">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3H4a1 1 0 0 0-1 1c0 9 8 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a15 15 0 0 1-7-7l2-2-2-5Z"/></svg>
 <span class="" data-en="Call for a consultation" data-ko="전화로 상담 시작" >Call for a consultation</span>
-</div><div class="os-tel">+1 (213) 768-8979</div></div></div></div>
+</div><div class="os-tel">(213) 768-8979</div></div></div></div>
 <div class="os-scene" data-os-scene="1" hidden><div class="os-phone">
 <small class="" data-en="Business owner → 24aide" data-ko="업체 사장님 → 24aide" >Business owner → 24aide</small>
 <h3>24aide</h3>
-<small class="" data-en="Consultation line · +1 (213) 768-8979" data-ko="상담전화 · +1 (213) 768-8979" >Consultation line · +1 (213) 768-8979</small>
+<small class="" data-en="Consultation line · (213) 768-8979" data-ko="상담전화 · (213) 768-8979" >Consultation line · (213) 768-8979</small>
 <div class="os-call-icon">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3H4a1 1 0 0 0-1 1c0 9 8 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a15 15 0 0 1-7-7l2-2-2-5Z"/></svg>
 </div>
@@ -446,7 +446,7 @@ applyLanguage();setScene(0);schedule();
 // Whole customer journey: synchronized step diagram and animation.
 let osIndex=0,osTimer;
 let osPaused=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const osTitles=[["Discover 24aide", "홈페이지·광고에서 24aide 확인"], ["Call for a consultation · +1 (213) 315-6726", "상담전화 +1 (213) 315-6726로 전화"], ["Tell us what you need", "업체 정보와 원하는 업무 설명"], ["Confirm the scope and next steps", "견적·이용 조건과 진행 방식 확인"], ["Connect your number. Test the setup.", "업체 번호 연결·응대 설정·테스트"], ["Your customers call. The AI answers.", "이제 업체 고객이 전화하면 AI가 응대"], ["Your team gets the result", "담당자에게 결과 전달·후속 처리"]];
+const osTitles=[["Discover 24aide", "홈페이지·광고에서 24aide 확인"], ["Call for a consultation · (213) 315-6726", "상담전화 (213) 315-6726로 전화"], ["Tell us what you need", "업체 정보와 원하는 업무 설명"], ["Confirm the scope and next steps", "견적·이용 조건과 진행 방식 확인"], ["Connect your number. Test the setup.", "업체 번호 연결·응대 설정·테스트"], ["Your customers call. The AI answers.", "이제 업체 고객이 전화하면 AI가 응대"], ["Your team gets the result", "담당자에게 결과 전달·후속 처리"]];
 function renderOneStop(){
  $$('[data-os-step]').forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===osIndex));b.parentElement.classList.toggle('os-passed',i<osIndex)});
  $$('[data-os-scene]').forEach(s=>{s.hidden=+s.dataset.osScene!==osIndex});
