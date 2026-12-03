@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 const ADDRESS='hello@24aide.com',NUMBER='+12137688979';
-const korean=()=>document.documentElement.lang==='ko';
+const korean=()=>false;
 const tr=(en,ko)=>korean()?ko:en;
 const rawRoute=window.__24Location?.path||window.location.pathname||'';
 const route=rawRoute.endsWith('.html')?rawRoute:rawRoute.replace(/\/$/,'')+'.html';
@@ -10,11 +10,13 @@ const asset=path=>window.__24Asset?window.__24Asset('/'+path):prefix+path;
 let dialog,opener;
 function node(tag,text,attrs={}){const e=document.createElement(tag);if(text)e.textContent=text;for(const [k,v]of Object.entries(attrs))e.setAttribute(k,v);return e;}
 function openContact(phone=false,origin){
+ const NUMBER=origin?.getAttribute('href')?.replace(/^tel:/i,'')||'+12137688979';
+ const displayNumber=NUMBER==='+12133156726'?'(213) 315-6726':'(213) 768-8979';
  if(dialog)dialog.remove();opener=origin||document.activeElement;
  dialog=node('dialog','',{'class':'aide-contact-dialog','aria-labelledby':'aide-contact-heading'});
  const close=node('button',tr('Close','닫기'),{'type':'button','class':'aide-contact-close'});close.onclick=()=>dialog.close();dialog.append(close);
- dialog.append(node('h2',phone?tr('Call 24aide','24aide에 전화하기'):tr('Email 24aide','24aide에 이메일 보내기'),{id:'aide-contact-heading'}));
- dialog.append(node('span',phone?'(213) 768-8979':ADDRESS,{'class':'aide-contact-address'}));
+ dialog.append(node('h2',phone?(NUMBER==='+12133156726'?'Call the AI demo':'Consultation & 8-day trial'):tr('Email 24aide','24aide에 이메일 보내기'),{id:'aide-contact-heading'}));
+ dialog.append(node('span',phone?displayNumber:ADDRESS,{'class':'aide-contact-address'}));
  dialog.append(node('p',phone?tr('Open your calling app to dial this number. To hear an example here, choose the recorded demo.','통화 앱에서 이 번호로 전화할 수 있습니다. 웹페이지에서 먼저 들어보려면 녹음 데모를 선택하세요.'):tr('Choose Gmail, Outlook or your email app. Each opens a new message addressed to hello@24aide.com.','Gmail·Outlook·메일 앱 중 하나를 선택하면 hello@24aide.com을 받는 사람으로 넣은 새 메일이 열립니다.')));
  const actions=node('div','',{'class':'aide-contact-actions'});dialog.append(actions);
  function link(label,href,primary=false){const a=node('a',label,{href,'class':primary?'aide-contact-primary':''});a.dataset.nativeContact='true';if(/^https:/.test(href)){a.target='_blank';a.rel='noopener noreferrer';}actions.append(a);return a;}
