@@ -62,3 +62,52 @@ if(document.getElementById('trade-data')){
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)document.querySelectorAll('audio').forEach(a=>a.pause());});
 })();
+
+// A visible demo works on computers without a registered telephone application.
+(()=>{'use strict';
+ const demoNumber='+12133156726',demoLabel='(213) 315-6726';
+ const nested=/(?:^|\/)(industries|blog)\//.test(location.pathname),prefix=nested?'../':'';
+ let panel=null,source=null,audio=null;
+ function el(tag,text,attrs={}){const n=document.createElement(tag);if(text)n.textContent=text;for(const[k,v]of Object.entries(attrs))n.setAttribute(k,v);return n;}
+ function wave(){const n=el('span','',{class:'aide-voice-wave','aria-hidden':'true'});for(let i=0;i<5;i++){const bar=el('i');bar.style.setProperty('--bar',i);n.append(bar);}return n;}
+ function syncWave(){document.body.classList.toggle('aide-voice-playing',[...document.querySelectorAll('audio,video')].some(a=>!a.paused&&!a.ended));}
+ for(const type of ['play','pause','ended','emptied','error','waiting','playing'])document.addEventListener(type,syncWave,true);
+ function close(){if(panel)panel.close();}
+ function openDemo(origin){
+  if(panel){audio?.pause();panel.remove();}
+  source=origin;panel=el('dialog','',{class:'aide-voice-dialog','aria-labelledby':'aide-voice-title'});
+  const exit=el('button','Close',{type:'button',class:'aide-voice-close'});exit.onclick=close;
+  panel.append(exit,el('span','24aide voice demo',{class:'aide-voice-eyebrow'}),el('h2','Choose how to try it',{id:'aide-voice-title'}));
+  const live=el('section','',{class:'aide-voice-option'});
+  live.append(el('h3','Talk to the live AI by phone'),el('p','Call the demo line from your phone or a calling app. A website click alone does not connect a computer microphone.'),el('strong',demoLabel,{class:'aide-voice-number'}));
+  const dial=el('a','Call the live AI',{href:'tel:'+demoNumber,class:'aide-voice-dial','data-native-contact':'true'});
+  const copy=el('button','Copy number',{type:'button'}),copyStatus=el('span','',{role:'status',class:'aide-voice-status'});
+  copy.onclick=async()=>{try{await navigator.clipboard.writeText(demoNumber);copyStatus.textContent='Number copied.';}catch{copyStatus.textContent='Dial +1 '+demoLabel+' on your phone.';}};
+  const actions=el('div','',{class:'aide-voice-actions'});actions.append(dial,copy);live.append(actions,copyStatus);
+  const sample=el('section','',{class:'aide-voice-option'});
+  sample.append(el('h3','Listen here without a phone'),el('p','A prerecorded English example of the AI assistant and a caller. This is a recording, not a live conversation.'));
+  audio=el('audio','',{controls:'',preload:'metadata','aria-label':'Recorded English demo'});
+  audio.src=window.__24Asset?window.__24Asset('/assets/audio/plumbing-en.mp3'):prefix+'assets/audio/plumbing-en.mp3';
+  const play=el('button','',{type:'button',class:'aide-voice-play'}),playLabel=el('span','Play sample recording');play.append(wave(),playLabel);
+  const status=el('p','',{class:'aide-voice-status',role:'status'});
+  play.onclick=()=>{if(!audio.paused){audio.pause();return;}audio.play().catch(()=>{status.textContent='Use the audio controls below to play the recording.';});};
+  audio.addEventListener('play',()=>{playLabel.textContent='Pause sample recording';status.textContent='Playing recorded English example.';});
+  audio.addEventListener('pause',()=>{playLabel.textContent='Play sample recording';});
+  audio.addEventListener('ended',()=>{status.textContent='Recording finished. Call the demo line to speak with the live AI.';});
+  audio.addEventListener('error',()=>{status.textContent='Recording could not load. Call the demo line above, or try again.';});
+  sample.append(play,audio,status);panel.append(live,sample);
+  panel.addEventListener('close',()=>{audio.pause();source?.focus();});
+  panel.addEventListener('click',e=>{if(e.target===panel){const r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close();}});
+  document.body.append(panel);panel.showModal();
+ }
+ document.querySelectorAll('a[href="tel:'+demoNumber+'"]').forEach(a=>{
+  if(a.classList.contains('aide-demo-call')){
+   const button=el('button','',{type:'button',class:a.className,'data-open-voice-demo':'','aria-haspopup':'dialog','aria-label':'Try the AI demo: phone call or sample recording'});
+   button.append(wave(),el('span','Try AI Demo'));a.replaceWith(button);
+  }else{a.setAttribute('href','#voice-demo');a.dataset.openVoiceDemo='';a.setAttribute('aria-haspopup','dialog');}
+ });
+ document.addEventListener('click',e=>{const trigger=e.target.closest?.('[data-open-voice-demo]');if(trigger){e.preventDefault();openDemo(trigger);}});
+ // Consultation links on desktop open a number-and-copy panel via the shared contact handler.
+ document.querySelectorAll('a[href="tel:+12137688979"]').forEach(a=>{a.removeAttribute('data-native-contact');});
+ const samplePlay=document.getElementById('play');if(samplePlay)samplePlay.insertAdjacentElement('afterend',wave());
+})();
