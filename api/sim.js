@@ -59,6 +59,19 @@ const SCENARIOS = {
     "No, nobody's hurt. But the water's coming up fast.",
     "Yes. In the laundry room."
   ]},
+  // Unclear-caller scenario (2026-12-05) — caller gives a name only, then
+  // vague/unclear answers, never identifies a business. Tests the
+  // ask-at-most-twice rule and the cannot-understand exit on the
+  // consultation line (+1 213 768 8979).
+  s6: { voice: "Polly.Matthew", lines: [
+    "Yeah, hi. Facebook. Do you have Facebook?",
+    "This is Delvin.",
+    "Nothing. We use it to have.",
+    "Oh, no. Okay.",
+    "A cricket.",
+    "No.",
+    "Goodbye."
+  ]},
   // Demo-line scenarios (2026-11-22) — caller first answers the trade
   // question, then plays a customer calling that business. Target number:
   // +1 213 315 6726 (24aide Demo Line). Voices: Matthew/Joey/Joanna only
