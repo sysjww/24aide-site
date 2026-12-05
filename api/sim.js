@@ -72,6 +72,21 @@ const SCENARIOS = {
     "No.",
     "Goodbye."
   ]},
+  // Warranty and booking scenario (2026-12-05) — prospective owner
+  // asks twice, in different words, what the assistant tells a
+  // customer whose repair is under warranty, then asks whether
+  // the assistant books into a calendar or takes messages, and
+  // which plans do which, on the consultation line (+1 213 768 8979).
+  s7: { voice: "Polly.Joey", lines: [
+    "Hi, I run a small plumbing company, and I'm thinking about using 24aide to answer our calls.",
+    "One thing I'm wondering about — if a customer's repair is still under warranty, what does the assistant tell them?",
+    "Would it reassure them that the repair is covered, or does it just take a message for us?",
+    "I see. So if someone asks whether they'd have to pay anything for a warranty repair, how would the assistant answer that?",
+    "That's helpful, thank you.",
+    "My other question is about appointments. Does the assistant book appointments directly into our calendar, or does it just take messages?",
+    "And which plans do which — is direct booking included in a particular plan?",
+    "Great, that gives me what I need. Thanks for your time. Goodbye."
+  ]},
   // Demo-line scenarios (2026-11-22) — caller first answers the trade
   // question, then plays a customer calling that business. Target number:
   // +1 213 315 6726 (24aide Demo Line). Voices: Matthew/Joey/Joanna only
@@ -121,7 +136,44 @@ const SCENARIOS = {
   "And what about the Starter plan? How much is that for a full year if I pay in advance?",
   "Does the service put appointments on my calendar by itself, or just take messages?",
   "Thanks, that's what I needed. Bye."
-]}
+]},
+  // Demo warranty scenario (2026-12-05) — homeowner asks twice, in
+  // different words, whether last year's repair is covered under
+  // warranty, then asks to book the appointment on the call.
+  // Target: +1 213 315 6726 (Demo Line).
+  d7: { voice: "Polly.Joanna", lines: [
+    "I run a plumbing company in Houston.",
+    "Hi, I'm calling about a repair your company did at my house last year.",
+    "The same problem seems to be coming back.",
+    "Is that covered under warranty?",
+    "Okay. And what would I need to do to get someone back out here?",
+    "So I wouldn't have to pay anything for the repair?",
+    "That would be a big help, thank you.",
+    "Can you book the appointment right now on this call?",
+    "I'm home most afternoons this week, so whatever works on your end.",
+    "Great, thank you so much for your help. Goodbye."
+  ]},
+
+  // Demo one-stop trial signup scenario (2026-12-06) — owner tries
+  // the demo, accepts the trial offer, gives name, business, mobile
+  // and plan, but does not have email handy (signup stays
+  // incomplete on purpose so no real signup is processed).
+  // Target: +1 213 315 6726 (Demo Line).
+  d8: { voice: "Polly.Matthew", lines: [
+    "I run a plumbing company in Dallas.",
+    "Hi, I have a leak under my kitchen sink and I need someone to come out.",
+    "It's a slow drip, but it's getting worse.",
+    "My name is Mark Turner, and my number is 469 555 0142.",
+    "The address is 1200 Elm Street in Dallas.",
+    "Tomorrow morning would be great.",
+    "Okay, that sounds good.",
+    "Yes, I'd like to start the free trial.",
+    "Mark Turner, Turner Plumbing.",
+    "The number to cover is 469 555 0142.",
+    "The Standard plan sounds right for us.",
+    "I don't have my email handy right now. Can I send it to you later?",
+    "Great, thank you. Goodbye."
+  ]}
 };
 
 const BASE = "https://24aide.com/api/sim";
