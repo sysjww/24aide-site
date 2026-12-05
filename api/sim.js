@@ -112,6 +112,16 @@ const SCENARIOS = {
     "Can you give me that phone number again?",
     "Thanks, got it. Bye."
   ]}
+  ,
+  // Demo pricing scenario (2026-12-05) — owner asks exact plan prices
+  // and calendar booking. Target: +1 213 315 6726 (Demo Line).
+  d6: { voice: "Polly.Matthew", lines: [
+       "I run an HVAC company in Phoenix.",
+  "Before I play the customer — what does the Basic plan cost per month?",
+  "And what about the Starter plan? How much is that for a full year if I pay in advance?",
+  "Does the service put appointments on my calendar by itself, or just take messages?",
+  "Thanks, that's what I needed. Bye."
+]}
 };
 
 const BASE = "https://24aide.com/api/sim";
