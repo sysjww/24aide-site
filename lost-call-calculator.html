@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missed Call Cost Calculator — 24aide</title>
+<meta name="description" content="How much revenue are missed calls costing your home-service business each month? Move the sliders and find out.">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1c2530; background: #f4f6f8; line-height: 1.5; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 32px 18px 48px; }
+  .brand { font-size: 13px; letter-spacing: .06em; font-weight: 700; color: #0b6e4f; text-transform: uppercase; }
+  h1 { font-size: 26px; line-height: 1.25; margin: 8px 0 6px; }
+  .sub { color: #5a6b7a; font-size: 15px; margin: 0 0 20px; }
+  .card { background: #fff; border: 1px solid #e2e8ee; border-radius: 16px; padding: 20px; }
+  label { display: block; margin-bottom: 18px; }
+  label:last-child { margin-bottom: 0; }
+  .row { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; }
+  .row strong { font-size: 15px; }
+  input[type="range"] { width: 100%; accent-color: #0b6e4f; }
+  .note { font-size: 12px; color: #7a8a99; margin-top: 4px; }
+  .results { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+  .stat { background: #f0f4f1; border-radius: 12px; padding: 12px 14px; }
+  .stat .k { font-size: 12px; color: #5a6b7a; }
+  .stat .v { font-size: 22px; font-weight: 800; margin-top: 2px; }
+  .payback { margin-top: 14px; font-size: 15px; background: #eaf5ee; border-radius: 12px; padding: 12px 14px; }
+  .cta { margin-top: 20px; text-align: center; }
+  .cta a.btn { display: inline-block; background: #0b6e4f; color: #fff; text-decoration: none; font-weight: 700; padding: 12px 22px; border-radius: 999px; }
+  .cta p { font-size: 14px; color: #5a6b7a; margin: 10px 0 0; }
+  .cta a.tel { color: #0b6e4f; font-weight: 700; text-decoration: none; }
+  .fine { font-size: 12px; color: #7a8a99; margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">24aide · Free tool</div>
+  <h1>How much are missed calls costing you each month?</h1>
+  <p class="sub">Move the sliders. These are your numbers — not ours.</p>
+
+  <div class="card">
+    <label>
+      <span class="row"><span>Calls per week</span><strong id="callsVal">40 calls</strong></span>
+      <input id="calls" type="range" min="5" max="200" step="5" value="40">
+    </label>
+    <label>
+      <span class="row"><span>Share of calls you miss</span><strong id="missVal">25%</strong></span>
+      <input id="miss" type="range" min="5" max="60" step="1" value="25">
+      <span class="note">Studies range from about 14% to 48%. Your own call log is the most accurate number.</span>
+    </label>
+    <label>
+      <span class="row"><span>Average job value</span><strong id="ticketVal">$500</strong></span>
+      <input id="ticket" type="range" min="100" max="3000" step="50" value="500">
+      <span class="note">The average plumbing job has been reported at about $1,714.</span>
+    </label>
+    <label>
+      <span class="row"><span>Calls that turn into jobs</span><strong id="closeVal">40%</strong></span>
+      <input id="close" type="range" min="10" max="80" step="5" value="40">
+    </label>
+
+    <div class="results">
+      <div class="stat"><div class="k">Missed calls per week</div><div class="v" id="missedWeek">10</div></div>
+      <div class="stat"><div class="k">Lost revenue / month (est.)</div><div class="v" id="monthLoss">$8,660</div></div>
+      <div class="stat"><div class="k">Lost revenue / year (est.)</div><div class="v" id="yearLoss">$104,000</div></div>
+      <div class="stat"><div class="k">vs. Standard plan $149/mo</div><div class="v" id="multiple">about 58×</div></div>
+    </div>
+
+    <div class="payback" id="payback"></div>
+  </div>
+
+  <div class="cta">
+    <a class="btn" href="https://24aide.com/questions-apply">Start your 8-day free trial</a>
+    <p>Or hear it work first — call the live demo line <a class="tel" href="tel:+12133156726">(213) 315-6726</a>. No card needed for the trial.</p>
+  </div>
+
+  <p class="fine">Estimates only. Actual results vary by business. Missed-call rates differ across studies, so count one week of your own voicemail calls for the most accurate picture. 24aide answers your business phone 24/7 — plans from $49/month, no setup fee.</p>
+</div>
+
+<script>
+(function () {
+  var state = { calls: 40, miss: 25, ticket: 500, close: 40 };
+  function fmt(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function render() {
+    var missedWeek = state.calls * state.miss / 100;
+    var jobsWeek = missedWeek * state.close / 100;
+    var weekLoss = jobsWeek * state.ticket;
+    var monthLoss = weekLoss * 4.33;
+    var yearLoss = weekLoss * 52;
+    document.getElementById('callsVal').textContent = state.calls + ' calls';
+    document.getElementById('missVal').textContent = state.miss + '%';
+    document.getElementById('ticketVal').textContent = fmt(state.ticket);
+    document.getElementById('closeVal').textContent = state.close + '%';
+    document.getElementById('missedWeek').textContent = (Math.round(missedWeek * 10) / 10);
+    document.getElementById('monthLoss').textContent = fmt(monthLoss);
+    document.getElementById('yearLoss').textContent = fmt(yearLoss);
+    document.getElementById('multiple').textContent = 'about ' + Math.max(1, Math.round(monthLoss / 149)) + '×';
+    var jobsNeeded = 149 / state.ticket;
+    document.getElementById('payback').textContent =
+      'Win just ' + (jobsNeeded < 1 ? 'one more job a month' : Math.ceil(jobsNeeded) + ' more jobs a month') +
+      ' and the Standard plan ($149/mo) pays for itself.';
+    ['calls', 'miss', 'ticket', 'close'].forEach(function (k) {
+      document.getElementById(k).value = state[k];
+    });
+  }
+  ['calls', 'miss', 'ticket', 'close'].forEach(function (k) {
+    document.getElementById(k).addEventListener('input', function (e) {
+      state[k] = Number(e.target.value);
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>
